@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phishing Trap - Cyber Safety</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#031126;
+    color:white;
+    min-height:100vh;
+}
+
+/* ---------- COMMON ---------- */
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:25px;
+    animation:fade .35s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(8,29,58,.95);
+    border:1px solid #168cff;
+    border-radius:22px;
+    padding:25px;
+    margin:20px 0;
+    box-shadow:0 0 25px rgba(0,140,255,.18);
+}
+
+h1{
+    font-size:clamp(38px,7vw,70px);
+    text-align:center;
+    color:#fff;
+    text-shadow:
+        0 0 8px #168cff,
+        0 0 25px #168cff;
+    margin-top:45px;
+}
+
+h2{
+    color:#54c7ff;
+    margin-bottom:18px;
+}
+
+h3{
+    margin-bottom:10px;
+}
+
+p{
+    line-height:1.7;
+    color:#d8e8f7;
+}
+
+button{
+    border:none;
+    border-radius:14px;
+    padding:14px 22px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.12);
+}
+
+.next{
+    background:#168cff;
+    color:white;
+    margin-top:20px;
+}
+
+.back{
+    background:#263c58;
+    color:white;
+    margin-top:20px;
+    margin-right:8px;
+}
+
+.green{
+    background:#19b86b;
+    color:white;
+}
+
+.red{
+    background:#e64758;
+    color:white;
+}
+
+.warning{
+    color:#ffd35c;
+}
+
+.safeText{
+    color:#3ee58b;
+}
+
+.dangerText{
+    color:#ff6677;
+}
+
+.center{
+    text-align:center;
+}
+
+.icon{
+    font-size:65px;
+    margin:20px;
+}
+
+.progress{
+    width:100%;
+    height:8px;
+    background:#132d4c;
+    border-radius:20px;
+    margin:15px 0 25px;
+}
+
+.progressBar{
+    height:100%;
+    background:#35b7ff;
+    border-radius:20px;
+    width:12.5%;
+    transition:.3s;
+}
+
+/* ---------- PAGE 1 ---------- */
+
+.subtitle{
+    text-align:center;
+    color:#65d5ff;
+    font-size:20px;
+    margin:15px;
+}
+
+.trap{
+    margin:30px auto;
+    max-width:600px;
+    padding:25px;
+    text-align:center;
+    border:2px solid #147fff;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,130,255,.3);
+}
+
+.fish{
+    font-size:70px;
+}
+
+/* ---------- PAGE 2 ---------- */
+
+.featureGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.feature{
+    padding:20px;
+    border-radius:15px;
+    background:#0c2543;
+    border:1px solid #24537d;
+}
+
+.feature span{
+    font-size:35px;
+    display:block;
+    margin-bottom:10px;
+}
+
+/* ---------- QUIZ ---------- */
+
+.message{
+    background:#f7f9fc;
+    color:#111;
+    border-radius:18px;
+    padding:22px;
+    margin:20px 0;
+}
+
+.sender{
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.messageText{
+    font-size:18px;
+    line-height:1.6;
+}
+
+.fakeLink{
+    color:#075ee8;
+    text-decoration:underline;
+    word-break:break-all;
+}
+
+.answerButtons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.result{
+    display:none;
+    margin-top:20px;
+    padding:18px;
+    border-radius:15px;
+}
+
+.correct{
+    display:block;
+    background:rgba(25,184,107,.15);
+    border:1px solid #19b86b;
+}
+
+.wrong{
+    display:block;
+    background:rgba(230,71,88,.15);
+    border:1px solid #e64758;
+}
+
+.clues{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:15px;
+}
+
+.clue{
+    background:#173553;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* ---------- PAGE 7 ---------- */
+
+.tipList{
+    display:grid;
+    gap:12px;
+}
+
+.tip{
+    padding:16px;
+    background:#0c2543;
+    border-radius:13px;
+    border-left:4px solid #42c5ff;
+}
+
+.tip strong{
+    color:#61d2ff;
+}
+
+/* ---------- PAGE 8 ---------- */
+
+.finalScore{
+    font-size:65px;
+    font-weight:bold;
+    color:#52caff;
+    text-shadow:0 0 20px #168cff;
+}
+
+.badge{
+    display:inline-block;
+    margin:8px;
+    padding:10px 15px;
+    border-radius:20px;
+    background:#12395b;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:600px){
+    .page{
+        padding:15px;
+    }
+
+    .answerButtons{
+        grid-template-columns:1fr;
+    }
+
+    h1{
+        font-size:40px;
+    }
+
+    .card{
+        padding:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+PAGE 1 : HOME
+===================================================== -->
+
+<section class="page active" id="page1">
+
+<div class="container">
+
+<h1>PHISHING TRAP 🎣</h1>
+
+<div class="subtitle">
+Don't take the bait!
+</div>
+
+<div class="trap">
+
+<div class="fish">🎣 🐟 🎣</div>
+
+<h2>Think Before You Click!</h2>
+
+<p>
+Scammers try to "fish" for your personal information
+using fake messages, links, offers and websites.
+</p>
+
+<br>
+
+<button class="next" onclick="goToPage(2)">
+Start Learning →
+</button>
+
+</div>
+
+<div class="card center">
+
+<h2>🛡️ Your Mission</h2>
+
+<p>
+Learn how to recognize phishing and protect your
+passwords, OTPs, bank details and personal information.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+PAGE 2 : WHAT IS PHISHING
+===================================================== -->
+
+<section class="page" id="page2">
+
+<div class="container">
+
+<h2>1️⃣ What is Phishing?</h2>
+
+<div class="card">
+
+<p>
+<strong>Phishing</strong> is a cyber attack where scammers
+pretend to be trustworthy people or organizations to
+trick you into giving away private information.
+</p>
+
+<br>
+
+<p>
+They may use fake emails, SMS messages, social media
+messages, websites or phone calls.
+</p>
+
+</div>
+
+<div class="featureGrid">
+
+<div class="feature">
+<span>🔑</span>
+<h3>Passwords</h3>
+<p>Scammers may try to steal your passwords.</p>
+</div>
+
+<div class="feature">
+<span>🔢</span>
+<h3>OTPs</h3>
+<p>Never share one-time passwords with strangers.</p>
+</div>
+
+<div class="feature">
+<span>💳</span>
+<h3>Bank Details</h3>
+<p>Scammers may ask for sensitive financial information.</p>
+</div>
+
+<div class="feature">
+<span>👤</span>
+<h3>Personal Information</h3>
+<p>Be careful with your address, phone number and other private information.</p>
+</div>
+
+</div>
+
+<button class="back" onclick="goToPage(1)">← Back</button>
+<button class="next" onclick="goToPage(3)">Warning Signs →</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+PAGE 3 : WARNING SIGNS
+===================================================== -->
+
+<section class="page" id="page3">
+
+<div class="container">
+
+<h2>2️⃣ How Can You Spot Phishing?</h2>
+
+<div class="card">
+
+<div class="tipList">
+
+<div class="tip">
+<strong>🔗 Suspicious Links</strong>
+<p>
+The link may look strange, misspelled or lead to an
+unfamiliar website.
+</p>
+</div>
+
+<div class="tip">
+<strong>⏰ Urgency</strong>
+<p>
+Messages saying "ACT NOW!" or "your account will close
+in 10 minutes" should make you stop and check.
+</p>
+</div>
+
+<div class="tip">
+<strong>🔐 Password / OTP Requests</strong>
+<p>
+Never give your password, PIN or OTP to someone who
+asks for it through a message or call.
+</p>
+</div>
+
+<div class="tip">
+<strong>👤 Unknown Sender</strong>
+<p>
+Be careful when an unknown number or account sends
+unexpected messages.
+</p>
+</div>
+
+<div class="tip">
+<strong>🎁 Fake Offers</strong>
+<p>
+Free prizes, huge discounts and unexpected rewards can
+be used as bait.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>⚠️ Tiny Rule to Remember</h3>
+
+<p>
+<strong>STOP → CHECK → VERIFY → THEN ACT</strong>
+</p>
+
+</div>
+
+<button class="back" onclick="goToPage(2)">← Back</button>
+<button class="next" onclick="goToPage(4)">Try the Quiz →</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+PAGE 4 : PHISH OR SAFE QUIZ 1
+===================================================== -->
+
+<section class="page" id="page4">
+
+<div class="container">
+
+<h2>3️⃣ Phish or Safe? 🎣</h2>
+
+<p>
+Read the message carefully and choose an answer.
+</p>
+
+<div class="progress">
+<div class="progressBar" id="progress"></div>
+</div>
+
+<div class="card">
+
+<div class="message">
+
+<div class="sender">
+📱 Unknown Number
+</div>
+
+<div class="messageText">
+
+"Congratulations! 🎉 You have won ₹10,000!
+Click this link within 10 minutes to claim your prize!"
+
+<br><br>
+
+<span class="fakeLink">
+http://claim-prize-example.com
+</span>
+
+</div>
+
+</div>
+
+<div class="answerButtons">
+
+<button class="green" onclick="quizAnswer('phishing',1)">
+🟢 SAFE
+</button>
+
+<button class="red" onclick="quizAnswer('phishing',2)">
+🔴 PHISHING
+</button>
+
+</div>
+
+<div id="quizResult" class="result"></div>
+
+<button id="quizNext"
+class="next"
+style="display:none"
+onclick="goToPage(5)">
+Next Message →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+PAGE 5 : PHISH OR SAFE QUIZ 2
+===================================================== -->
+
+<section class="page" id="page5">
+
+<div class="container">
+
+<h2>4️⃣ Phish or Safe? — Round 2</h2>
+
+<div class="card">
+
+<div class="message">
+
+<div class="sender">
+📩 Bank Security Team
+</div>
+
+<div class="messageText">
+
+"Your account needs urgent verification.
+Please send the OTP you received to this number
+to prevent your account from being blocked."
+
+</div>
+
+</div>
+
+<div class="answerButtons">
+
+<button class="green" onclick="quizAnswer2('safe')">
+🟢 SAFE
+</button>
+
+<button class="red" onclick="quizAnswer2('phishing')">
+🔴 PHISHING
+</button>
+
+</div>
+
+<div id="quizResult2" class="result"></div>
+
+<button id="quizNext2"
+class="next"
+style="display:none"
+onclick="goToPage(6)">
+Next Message →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+PAGE 6 : PHISH OR SAFE QUIZ 3
+===================================================== -->
+
+<section class="page" id="page6">
+
+<div class="container">
+
+<h2>5️⃣ Phish or Safe? — Round 3</h2>
+
+<div class="card">
+
+<div class="message">
+
+<div class="sender">
+🎁 Unknown Seller
+</div>
+
+<div class="messageText">
+
+"You have been selected for a FREE smartphone!
+Pay ₹99 shipping today and enter your full personal
+details using this link."
+
+<br><br>
+
+<span class="fakeLink">
+https://free-phone-gift-example.com
+</span>
+
+</div>
+
+</div>
+
+<div class="answerButtons">
+
+<button class="green" onclick="quizAnswer3('safe')">
+🟢 SAFE
+</button>
+
+<button class="red" onclick="quizAnswer3('phishing')">
+🔴 PHISHING
+</button>
+
+</div>
+
+<div id="quizResult3" class="result"></div>
+
+<button id="quizNext3"
+class="next"
+style="display:none"
+onclick="goToPage(7)">
+Safety Tips →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+PAGE 7 : SMALL & SAFE ADVICES
+===================================================== -->
+
+<section class="page" id="page7">
+
+<div class="container">
+
+<h2>6️⃣ Small Tips That Keep You Safe 🛡️</h2>
+
+<div class="card">
+
+<div class="tipList">
+
+<div class="tip">
+<strong>🔐 Keep passwords private</strong>
+<p>
+Don't share passwords with friends, strangers or people
+who contact you unexpectedly.
+</p>
+</div>
+
+<div class="tip">
+<strong>🔢 Protect your OTP</strong>
+<p>
+An OTP is meant for you. Never tell someone an OTP
+just because they claim to be from a bank or company.
+</p>
+</div>
+
+<div class="tip">
+<strong>🔗 Don't click immediately</strong>
+<p>
+If a message contains a link, pause and check where it
+leads before opening it.
+</p>
+</div>
+
+<div class="tip">
+<strong>📞 Verify independently</strong>
+<p>
+If a message claims to be from a bank, school or company,
+use its official app, website or a trusted contact method
+instead of the link in the message.
+</p>
+</div>
+
+<div class="tip">
+<strong>🧾 Don't overshare</strong>
+<p>
+Only provide information that is genuinely necessary.
+Avoid sharing private details publicly.
+</p>
+</div>
+
+<div class="tip">
+<strong>⏸️ Don't panic</strong>
+<p>
+Scammers may try to make you scared or rushed.
+Take a moment to think before doing anything.
+</p>
+</div>
+
+<div class="tip">
+<strong>🚨 Report suspicious messages</strong>
+<p>
+If something looks like a scam, don't continue the
+conversation. Use the platform's report/block features
+where appropriate and tell a trusted adult if you need help.
+</p>
+</div>
+
+<div class="tip">
+<strong>🔄 Keep devices updated</strong>
+<p>
+Install security and software updates when they are
+available from trusted sources.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<button class="back" onclick="goToPage(6)">← Back</button>
+<button class="next" onclick="goToPage(8)">Final Challenge →</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+PAGE 8 : FINAL
+===================================================== -->
+
+<section class="page" id="page8">
+
+<div class="container center">
+
+<h2>7️⃣ Final Challenge 🏆</h2>
+
+<div class="card">
+
+<div class="icon">🛡️</div>
+
+<h2>BE A SCAM SPOTTER!</h2>
+
+<p>
+Before clicking a link or sharing information,
+remember:
+</p>
+
+<br>
+
+<div>
+
+<span class="badge">🔗 Check Links</span>
+
+<span class="badge">⏰ Ignore Pressure</span>
+
+<span class="badge">🔐 Protect Passwords</span>
+
+<span class="badge">🔢 Never Share OTPs</span>
+
+<span class="badge">👤 Check Senders</span>
+
+<span class="badge">🎁 Question Fake Offers</span>
+
+</div>
+
+<br>
+
+<h2>
+THINK BEFORE YOU CLICK!
+</h2>
+
+<p>
+A few seconds of checking can protect your
+information from a scam.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🎣 Remember the Phishing Trap</h2>
+
+<p>
+The fish may look attractive, but the bait is designed
+to make you react without thinking.
+</p>
+
+<br>
+
+<p class="safeText">
+STOP → CHECK → VERIFY → ACT
+</p>
+
+</div>
+
+<button class="back" onclick="goToPage(7)">← Back</button>
+
+<button class="next" onclick="goToPage(1)">
+🔄 Start Again
+</button>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =====================================================
+PAGE NAVIGATION
+===================================================== */
+
+function goToPage(number){
+
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page"+number).classList.add("active");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =====================================================
+QUIZ 1
+===================================================== */
+
+function quizAnswer(correctAnswer, selected){
+
+    let result=document.getElementById("quizResult");
+
+    document.querySelectorAll("#page4 button").forEach(btn=>{
+        if(btn.id!=="quizNext"){
+            btn.disabled=true;
+        }
+    });
+
+    result.style.display="block";
+
+    if(selected===2){
+
+        result.className="result correct";
+
+        result.innerHTML=`
+        <h3>✅ Correct! It is PHISHING.</h3>
+
+        <p>
+        This message contains several warning signs:
+        </p>
+
+        <div class="clues">
+            <span class="clue">🎁 Unexpected prize</span>
+            <span class="clue">⏰ Urgency</span>
+            <span class="clue">👤 Unknown sender</span>
+            <span class="clue">🔗 Suspicious link</span>
+        </div>
+
+        <br>
+
+        <p>
+        Never click immediately just because a message
+        promises money or a prize.
+        </p>
+        `;
+
+    }else{
+
+        result.className="result wrong";
+
+        result.innerHTML=`
+        <h3>❌ Not quite.</h3>
+
+        <p>
+        The correct answer is <strong>PHISHING</strong>.
+        The prize, urgency, unknown sender and suspicious
+        link are warning signs.
+        </p>
+        `;
+    }
+
+    document.getElementById("quizNext").style.display="block";
+
+    document.getElementById("progress").style.width="50%";
+}
+
+
+/* =====================================================
+QUIZ 2
+===================================================== */
+
+function quizAnswer2(answer){
+
+    let result=document.getElementById("quizResult2");
+
+    document.querySelectorAll("#page5 .answerButtons button")
+    .forEach(btn=>btn.disabled=true);
+
+    result.style.display="block";
+
+    if(answer==="phishing"){
+
+        result.className="result correct";
+
+        result.innerHTML=`
+        <h3>✅ Correct! It is PHISHING.</h3>
+
+        <p>
+        The biggest warning sign is the request for an
+        <strong>OTP</strong>.
+        </p>
+
+        <div class="clues">
+            <span class="clue">🔢 OTP request</span>
+            <span class="clue">⏰ Urgency</span>
+            <span class="clue">🚨 Threat of blocking</span>
+        </div>
+
+        <br>
+
+        <p>
+        Keep OTPs private. Do not reveal them to someone
+        who contacts you unexpectedly.
+        </p>
+        `;
+
+    }else{
+
+        result.className="result wrong";
+
+        result.innerHTML=`
+        <h3>❌ Not quite.</h3>
+
+        <p>
+        The correct answer is <strong>PHISHING</strong>.
+        Legitimate services should not ask you to reveal
+        your OTP through a suspicious message.
+        </p>
+        `;
+    }
+
+    document.getElementById("quizNext2").style.display="block";
+}
+
+
+/* =====================================================
+QUIZ 3
+===================================================== */
+
+function quizAnswer3(answer){
+
+    let result=document.getElementById("quizResult3");
+
+    document.querySelectorAll("#page6 .answerButtons button")
+    .forEach(btn=>btn.disabled=true);
+
+    result.style.display="block";
+
+    if(answer==="phishing"){
+
+        result.className="result correct";
+
+        result.innerHTML=`
+        <h3>✅ Correct! It is PHISHING.</h3>
+
+        <p>
+        This offer uses several classic scam tricks.
+        </p>
+
+        <div class="clues">
+            <span class="clue">🎁 Fake prize</span>
+            <span class="clue">💰 Payment request</span>
+            <span class="clue">👤 Personal data request</span>
+            <span class="clue">🔗 Unknown link</span>
+        </div>
+
+        <br>
+
+        <p>
+        A genuine-looking offer can still be fake.
+        Check independently before paying or sharing
+        information.
+        </p>
+        `;
+
+    }else{
+
+        result.className="result wrong";
+
+        result.innerHTML=`
+        <h3>❌ Not quite.</h3>
+
+        <p>
+        The correct answer is <strong>PHISHING</strong>.
+        An unexpected free gift combined with a payment
+        and personal-information request is suspicious.
+        </p>
+        `;
+    }
+
+    document.getElementById("quizNext3").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
